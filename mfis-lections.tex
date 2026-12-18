@@ -1,5 +1,26 @@
 \documentclass{beamer}
 
+%%% ============================================================
+%%% Выбор языка курса / Course language switch
+%%% Раскомментируйте ровно одну строку / Uncomment exactly one line:
+%%% ============================================================
+%\def\courselang{ru}
+\def\courselang{en}
+%%% Из командной строки / From the command line (обе строки выше закомментировать):
+%%%   pdflatex "\def\courselang{ru}\input{mfis-lections}"
+
+\makeatletter
+\@ifundefined{courselang}{\def\courselang{en}}{}
+\makeatother
+
+\newif\ifrulang
+\def\rulangcode{ru}
+\ifx\courselang\rulangcode
+\rulangtrue
+\else
+\rulangfalse
+\fi
+
 \graphicspath{{scn-slides//}{figures//}}
 
 \makeatletter
@@ -11,159 +32,88 @@
 
 \begin{document}
 
-%\title{Курс лекций по дисциплине\\ Математические основы интеллектуальных систем}   
-\title{Lecture course on the subject\\ Mathematical foundations of intelligent systems}   
-
-%\author[]{Шункевич Д.В.}
-%\institute[]{Белорусский государственный университет информатики и радиоэлектроники}
+\ifrulang
+  \title{Курс лекций по дисциплине\\ Математические основы интеллектуальных систем}
+  %\author[]{Шункевич Д.В.}
+  %\institute[]{Белорусский государственный университет информатики и радиоэлектроники}
+\else
+  \title{Lecture course on the subject\\ Mathematical foundations of intelligent systems}
+  %\author[]{Shunkevich D.V.}
+  %\institute[]{Belarusian State University of Informatics and Radioelectronics}
+\fi
 
 \begin{frame}
     \titlepage
 \end{frame}
 
+%%%%%%%%%%%% Русская версия / Russian version %%%%%%%%%%%%
+\ifrulang
+\begin{otherlanguage}{russian}
+
 %%Knowledge representation
-\begin{otherlanguage}{russian}
-%\input{part1/ostis_basics}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/ostis_basics_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part1/sc_code}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/sc_code_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part1/external_constructions}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/external_constructions_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part1/external_langs}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/external_langs_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part1/sets}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/sets_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part1/relations}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/relations_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part1/parameters}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/parameters_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part1/structures}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/structures_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part2/subject_domains}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part2/subject_domains_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part2/ontologies}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part2/ontologies_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part1/correspondences}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/correspondences_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part1/scp}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-\input{part1/scp_en}
-\end{otherlanguage}
+\input{part1/ostis_basics}
+\input{part1/sc_code}
+\input{part1/external_constructions}
+\input{part1/external_langs}
+\input{part1/sets}
+\input{part1/relations}
+\input{part1/parameters}
+\input{part1/structures}
+\input{part2/subject_domains}
+\input{part2/ontologies}
+\input{part1/correspondences}
+\input{part1/scp}
 
 %%Procedural knowledge
-\begin{otherlanguage}{russian}
-%\input{part1/logic}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part1/logic_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part3/temp_entities}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part3/temp_entities_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part3/actions}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part3/actions_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part3/problems}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part3/problems_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part3/multiagent_processing}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part3/multiagent_processing_en}
-\end{otherlanguage}
-
-\begin{otherlanguage}{russian}
-%\input{part3/methods_skills}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part3/methods_skills_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part3/problem_solvers}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part3/problem_solvers_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part3/problem_solving_methods}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part3/problem_solving_methods_en}
-\end{otherlanguage}
+\input{part1/logic}
+\input{part3/temp_entities}
+\input{part3/actions}
+\input{part3/problems}
+\input{part3/multiagent_processing}
+\input{part3/methods_skills}
+\input{part3/problem_solvers}
+\input{part3/problem_solving_methods}
 
 %%KB development
-\begin{otherlanguage}{russian}
-%\input{part2/kb_develop_principles}
+\input{part2/kb_develop_principles}
+\input{part2/structuring}
+\input{part2/kb_develop_methods}
+
 \end{otherlanguage}
+\else
+%%%%%%%%%%%% English version %%%%%%%%%%%%
 \begin{otherlanguage}{english}
-%\input{part2/kb_develop_principles_en}
+
+%%Knowledge representation
+\input{part1/ostis_basics_en}
+\input{part1/sc_code_en}
+\input{part1/external_constructions_en}
+\input{part1/external_langs_en}
+\input{part1/sets_en}
+\input{part1/relations_en}
+\input{part1/parameters_en}
+\input{part1/structures_en}
+\input{part2/subject_domains_en}
+\input{part2/ontologies_en}
+\input{part1/correspondences_en}
+\input{part1/scp_en}
+
+%%Procedural knowledge
+\input{part1/logic_en}
+\input{part3/temp_entities_en}
+\input{part3/actions_en}
+\input{part3/problems_en}
+\input{part3/multiagent_processing_en}
+\input{part3/methods_skills_en}
+\input{part3/problem_solvers_en}
+\input{part3/problem_solving_methods_en}
+
+%%KB development
+\input{part2/kb_develop_principles_en}
+\input{part2/structuring_en}
+\input{part2/kb_develop_methods_en}
+
 \end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part2/structuring}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part2/structuring_en}
-\end{otherlanguage}
-\begin{otherlanguage}{russian}
-%\input{part2/kb_develop_methods}
-\end{otherlanguage}
-\begin{otherlanguage}{english}
-%\input{part2/kb_develop_methods_en}
-\end{otherlanguage}
+\fi
 
 \end{document}
